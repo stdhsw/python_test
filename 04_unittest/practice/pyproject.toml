@@ -1,0 +1,16 @@
+[project]
+name = "practice"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."] # 프로젝트 맨 위 디렉토리를 모듈 검색 목록에 추가
+testpaths = ["tests"] # 테스트는 tests 디렉토리에서 찾음
