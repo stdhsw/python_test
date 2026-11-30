@@ -1,4 +1,4 @@
-from mypkg.calculator import add, sub
+from mypkg.calculator import add, mul, sub
 
 
 def test_add():
@@ -7,6 +7,10 @@ def test_add():
 
 def test_sub():
     assert sub(10, 4) == 6
+
+
+def test_mul():
+    assert mul(10, 2) == 20
 
 
 def test_add_wrong():

@@ -12,6 +12,10 @@ def div(a, b):
     return a / b
 
 
+def mul(a, b):
+    return a * b
+
+
 class Calculator:
     def __init__(self):
         self.history = []
