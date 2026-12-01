@@ -1,0 +1,29 @@
+# Service 이름을 "postgres"로 고정 (클러스터 안에서 postgres:5432로 접속)
+fullnameOverride: postgres
+
+auth:
+  username: todo_app # 앱에서 쓸 사용자
+  database: todo_db # 개발용 DB
+  existingSecret: postgres-auth # 비밀번호는 미리 만든 Secret에서 읽음
+
+primary:
+  initdb:
+    scripts: # DB를 처음 만들 때 한 번만 실행
+      01-create-test-db.sql: |
+        CREATE DATABASE todo_test OWNER todo_app;
+
+  service:
+    type: NodePort # 맥북에서 접속
+    nodePorts:
+      postgresql: 30432 # localhost:30432
+
+  persistence:
+    size: 1Gi # 데이터 저장 공간
+
+  resources:
+    requests: # 최소로 보장받을 자원
+      cpu: 1
+      memory: 512Mi
+    limits: # 넘으면 안 되는 상한
+      cpu: 1
+      memory: 512Mi

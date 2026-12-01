@@ -10,8 +10,10 @@
 - [ ] 모듈화 사용법 (함수를 만들어 다른 디렉토리에서 사용하기)
   - 환경 구성을 마쳐서 처음부터 다시 학습
 - [ ] 유닛 테스트 진행하는 방법
-- [ ] Django 연습
-  - [ ] PostgreSQL 사용하기 (ORM 사용)
+- [ ] FastAPI 백엔드 실습 (상세 목록: `05_fastapi/실습리스트.md`)
+  - [ ] PostgreSQL을 Docker Desktop Kubernetes에 배포 (NodePort)
+  - [ ] SQLModel로 DB 연결, Alembic 마이그레이션
+  - [ ] JWT 로그인
 - [ ] TDD 하는 방법
 - [ ] Docker, Podman 이미지 빌드
 - [ ] Kubernetes 환경

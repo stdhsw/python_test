@@ -13,3 +13,6 @@ htmlcov/
 
 # macOS
 .DS_Store
+
+# test
+05_fastapi/postgresql
