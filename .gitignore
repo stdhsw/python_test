@@ -16,3 +16,5 @@ htmlcov/
 
 # test
 05_fastapi/postgresql
+
+**/.env
