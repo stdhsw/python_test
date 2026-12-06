@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # PostgreSQL 비밀번호 2개를 Kubernetes Secret에서 꺼내 base64 디코딩해서 출력한다.
 #
-# 사용법 (실행 위치: 05_fastapi)
+# 사용법 (실행 위치: python_test, 저장소 맨 위)
 #   ./pg_passwords.sh              # 기본 네임스페이스 todo-dev
 #   ./pg_passwords.sh 다른네임스페이스
+#   (다른 디렉토리에서는 ../pg_passwords.sh 처럼 경로를 맞춰 실행)
 #
 # ⚠️ 비밀번호가 화면에 그대로 나온다. 화면 공유 중에는 실행하지 않는다.
 
@@ -27,4 +28,4 @@ fi
 
 echo "네임스페이스: $NAMESPACE / Secret: $SECRET"
 echo "관리자 (postgres)   : $(get_password postgres-password)"
-echo "앱 사용자 (todo_app): $(get_password password)"
+echo "앱 사용자 (dev_user): $(get_password password)"

@@ -1,8 +1,12 @@
 -- 할 일(Todo) API 스키마
 -- 설계 문서: 데이터스키마.md
--- 실행: psql -h localhost -p 30432 -U todo_app -d todo_db -f schema.sql
+-- 실행: psql -h localhost -p 30432 -U dev_user -d dev_db -f schema.sql
 --
--- 만드는 순서: users → todos (todos가 users를 외래 키로 참조) → 인덱스
+-- 위치: dev_db의 todo 스키마 (dev_db 하나를 여러 프로젝트가 스키마로 나눠 씀)
+-- 만드는 순서: 스키마 → users → todos (todos가 users를 외래 키로 참조) → 인덱스
+
+CREATE SCHEMA IF NOT EXISTS todo;   -- todo 스키마가 없으면 만듦
+SET search_path TO todo;            -- 이 파일의 테이블을 todo 스키마에 만듦 (지금 접속에서만 적용)
 
 
 -- ===========================================================================

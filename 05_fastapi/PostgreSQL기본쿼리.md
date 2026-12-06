@@ -3,19 +3,21 @@
 > [schema.sql](schema.sql)로 만든 `users`, `todos` 테이블로 기본 쿼리를 직접 실행하며 익히는 문서입니다.
 > FastAPI 실습에서 SQLModel이 대신 만들어 주는 SQL이 무엇인지 이해하는 것이 목표입니다.
 >
-> **시작 전 상태**: [환경준비.md](환경준비.md) 1-7까지 마쳐서 `todo_db`에 `users`, `todos` 테이블이 있어야 합니다.
+> **시작 전 상태**: [환경준비.md](환경준비.md) 1-7까지 마쳐서 `dev_db`의 `todo` 스키마에 `users`, `todos` 테이블이 있어야 합니다.
 
 ## 0. 접속
 
 **실행 위치**: `05_fastapi`
 
 ```bash
-psql -h localhost -p 30432 -U todo_app -d todo_db    # 접속 후 todo_db=> 프롬프트에서 아래 쿼리 입력
+PGOPTIONS='-c search_path=todo' psql -h localhost -p 30432 -U dev_user -d dev_db    # 접속 후 dev_db=> 프롬프트에서 아래 쿼리 입력
 ```
+
+`PGOPTIONS='-c search_path=todo'`는 스키마를 생략했을 때 `todo` 스키마에서 찾게 합니다. 그래서 `todo.users` 대신 `users`라고만 쓸 수 있습니다. 이미 접속했다면 psql 안에서 `SET search_path TO todo;`를 실행해도 됩니다.
 
 | psql 입력 규칙 | 설명 |
 |---|---|
-| SQL은 `;`로 끝남 | `;`가 없으면 다음 줄을 계속 기다림 (`todo_db->` 프롬프트) |
+| SQL은 `;`로 끝남 | `;`가 없으면 다음 줄을 계속 기다림 (`dev_db->` 프롬프트) |
 | `\`로 시작하는 명령 | psql 전용 명령. `;` 필요 없음 |
 | 입력 중 취소 | `Ctrl+C` |
 | 나가기 | `\q` |

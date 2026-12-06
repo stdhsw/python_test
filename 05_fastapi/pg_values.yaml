@@ -2,15 +2,15 @@
 fullnameOverride: postgres
 
 auth:
-  username: todo_app # 앱에서 쓸 사용자
-  database: todo_db # 개발용 DB
+  username: dev_user # 앱에서 쓸 사용자 (모든 실습 프로젝트가 함께 씀)
+  database: dev_db # 개발용 DB (프로젝트마다 스키마로 나눔: todo, board)
   existingSecret: postgres-auth # 비밀번호는 미리 만든 Secret에서 읽음
 
 primary:
   initdb:
     scripts: # DB를 처음 만들 때 한 번만 실행
       01-create-test-db.sql: |
-        CREATE DATABASE todo_test OWNER todo_app;
+        CREATE DATABASE dev_test OWNER dev_user;
 
   service:
     type: NodePort # 맥북에서 접속
