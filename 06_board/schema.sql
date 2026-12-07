@@ -1,8 +1,10 @@
 -- 게시판(Board) 스키마
 --
--- ⚠️ 설계 참고용입니다. 실제 테이블은 Alembic(alembic upgrade head)이 dev_db의 board 스키마에 만듭니다.
---    이 파일을 실행하면 Alembic과 테이블이 겹치므로 실행하지 마세요.
---    차이: DB 기본값(DEFAULT now())과 COMMENT는 Alembic 쪽에 없습니다 (앱 코드가 값을 넣음).
+-- ⚠️ 설계 참고용입니다. 실제 테이블은 Django(manage.py migrate)가 dev_db의 board 스키마에 만듭니다.
+--    이 파일을 실행하면 Django와 테이블이 겹치므로 실행하지 마세요.
+--    Django가 실제로 실행하는 SQL은 `uv run python manage.py sqlmigrate posts 0001`로 볼 수 있습니다.
+--    차이: users 테이블에 Django 로그인용 컬럼(last_login, is_staff 등)이 더 있고, id는 bigint이며,
+--          DB 기본값(DEFAULT now())과 COMMENT는 없습니다 (Django가 값을 넣음).
 --
 -- 만드는 순서: users → posts (users 참조) → comments (posts, users 참조) → 인덱스
 -- 지울 때는 반대 순서: DROP TABLE comments, posts, users;

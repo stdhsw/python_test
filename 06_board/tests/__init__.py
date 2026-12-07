@@ -1,6 +1,6 @@
-"""API 테스트 (pytest)
+"""API 테스트 (pytest + pytest-django)
 
-- conftest.py       공통 준비 (테스트 DB, TestClient, 로그인한 사용자 등)
+- conftest.py       공통 준비 (APIClient, 로그인한 사용자 등)
 - test_auth.py      로그인
 - test_users.py     회원가입, 내 정보
 - test_posts.py     게시글
